@@ -25,14 +25,13 @@
             }
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="full-width">
-      <mat-label>Tipo</mat-label>
-      <input 
-        matInput 
-        formControlName="tipo" 
-        placeholder="Ingrese el tipo">
+    <mat-form-field appearance="outline" class="col-12">
+        <mat-label>Tipo</mat-label>
+        <mat-select  formControlName = "tipo">
+            <mat-option value="apertura">Apertura</mat-option>
+            <mat-option value="cancelacion">Cancelacion</mat-option>
+        </mat-select>
     </mat-form-field>
-
   </form>
 </mat-dialog-content>
 

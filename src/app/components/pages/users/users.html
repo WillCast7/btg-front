@@ -4,4 +4,14 @@
   [data]="dataSource"
   [title]="'Usuarios'"
   [subtitle]="'Administracion de usuarios'"
-  (action)="onTableAction($event)"></app-basic-table>
+  (action)="onTableAction($event)">
+</app-basic-table>
+
+ <mat-card class="dashboard-card text-center shadow-m col-1 m-3">
+    <div>
+        <span class="fw-light d-block">ir a Transacciones</span>
+        <button matIconButton (click)="redirectToTransactions()">
+            <span class="fw-bold d-block"><mat-icon class="text-primary">account_circle</mat-icon></span>
+        </button>
+    </div>
+</mat-card>

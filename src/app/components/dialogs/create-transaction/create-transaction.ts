@@ -11,6 +11,7 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { TransactionInterface } from '../../../models/transaction-interface';
+import { UserInterface } from '../../../models/user-interface';
 
 @Component({
   selector: 'app-create-transaction',
@@ -33,10 +34,11 @@ export class CreateTransaction implements OnInit {
   fondos: FoundsInterface[] = [];
   selectedFondo = signal<FoundsInterface | null>(null);
   montoMin = signal<number>(0);
+  data: TransactionInterface | null = null;
 
   constructor(
     public dialogRef: MatDialogRef<CreateTransaction>,
-    @Inject(MAT_DIALOG_DATA) public data: TransactionInterface | null,
+    @Inject(MAT_DIALOG_DATA) public dataUser: UserInterface | null,
     private readonly restService: RestApiService,
     private cd: ChangeDetectorRef
   ) {
@@ -48,9 +50,10 @@ export class CreateTransaction implements OnInit {
   ngOnInit(): void {
     this.getData();
     this.transactionForm = new FormGroup({
-      monto: new FormControl(this.data ? this.data.monto : '', [Validators.required, Validators.min(1)]),
-      tipo: new FormControl(this.data ? this.data.tipo : '', [Validators.required]),
-      fondo: new FormControl(this.data ? this.data.fondo : '', [Validators.required]),
+      monto: new FormControl( '', [Validators.required, Validators.min(1)]),
+      tipo: new FormControl('', [Validators.required]),
+      fondo: new FormControl('', [Validators.required]),
+      usuario: new FormControl(this.dataUser?.id)
     });
   }
 
@@ -75,14 +78,15 @@ export class CreateTransaction implements OnInit {
       alert("Formulario inválido. Por favor, revise los campos.");
       return;
     }
+
      this.restService.postRequest("/transaction", this.transactionForm.value).subscribe({
       next: (response) => {
         console.log("Transaction created/updated successfully:", response);
-        alert(response.message);
+        alert("Transacción creada/actualizada exitosamente.");
       },
       error: (error) => {
         console.error("Error creating/updating transaction:", error);
-        alert(error.error);
+        alert("Error al crear/actualizar la transacción. Por favor, intente nuevamente.");
       }
     });
     this.dialogRef.close({form: this.transactionForm.value});

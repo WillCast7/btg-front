@@ -1,7 +1,9 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, inject } from '@angular/core';
 import { BasicTableComponent } from "../../../shared/basic-table/basic-table.component";
 import { RestApiService } from '../../../services/rest-api.service';
 import { UserInterface } from '../../../models/user-interface';
+import { MatDialog } from '@angular/material/dialog';
+import { CreateTransaction } from '../../dialogs/create-transaction/create-transaction';
 
 @Component({
   selector: 'app-users',
@@ -14,7 +16,8 @@ export class Users implements OnInit {
   columns = ['id', 'nombres', 'telefono', 'monto', 'correo'];
   names = ['ID', 'Nombres', 'Telefono', 'Monto', 'Correo'];
   dataSource: UserInterface[] = [];
-
+  readonly dialog = inject(MatDialog);
+   
   constructor(
     private readonly restService: RestApiService,
     private cd: ChangeDetectorRef
@@ -35,7 +38,18 @@ export class Users implements OnInit {
     });
   }
 
-  onTableAction(row: any) {
-    console.log('Fila seleccionada:', row);
+   onTableAction(row?: UserInterface){
+      
+      const dialogRef = this.dialog.open(CreateTransaction, {
+        width: '60%', 
+        height: '80%',
+        maxWidth: '90vw',
+        maxHeight: '90vh',
+        data: row
+      });
+  
+      dialogRef.afterClosed().subscribe(result => {
+          this.getData();
+      }); 
   }
 }

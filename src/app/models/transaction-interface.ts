@@ -1,21 +1,20 @@
 export interface TransactionInterface {
-    correo: string;
+    id?: number;
+    monto: number;
+    tipo: string;
     fcreacion: Date;
     fedicion: Date;
-    id: number;
-    monto: number;
-    nombres: string;
-    telefono: string;
-
+    usuario: number;
+    fondo: number;
 }
 
 
 export const TransactionInitializer: TransactionInterface = {
-    correo: "",
-    fcreacion: new Date(),
-    fedicion: new Date(),
     id: 0,
     monto: 0,
-    nombres: "",
-    telefono: ""
-}; 
+    tipo: '', 
+    fcreacion: new Date(),
+    fedicion: new Date(),
+    usuario: 0,
+    fondo: 0
+};

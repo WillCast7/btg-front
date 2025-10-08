@@ -14,7 +14,7 @@ export class Transactions {
   names = ['ID', 'Nombres', 'Telefono', 'Monto', 'Correo'];
   dataSource: TransactionInterface[] = [];
 
-    constructor(
+  constructor(
     private readonly restService: RestApiService,
     private cd: ChangeDetectorRef
   ) {}
@@ -24,7 +24,7 @@ export class Transactions {
   }
 
   getData() {
-    this.restService.getRequest("/user").subscribe({
+    this.restService.getRequest("/transaction").subscribe({
       next: (objData) => {
         this.dataSource = objData.data;
         this.cd.detectChanges();

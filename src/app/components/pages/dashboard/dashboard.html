@@ -1,1 +1,27 @@
-<p>dashboard works!</p>
+<div class="container my-4">
+  <div class="row justify-content-center align-middle">
+    
+    <div class="d-flex justify-content-around col-12 mt-5">
+        <mat-card class="dashboard-card text-center shadow-m p-3 col-3">
+            <h6 class="fw-bold mb-2">Usuarios</h6>
+            <div>
+                <span class="fw-light d-block">Modulo de Usuarios</span>
+                <button matIconButton (click)="redirectTo('users')">
+                    <span class="fw-bold d-block"><mat-icon class="text-primary">account_circle</mat-icon></span>
+                </button>
+            </div>
+        </mat-card>
+
+        <mat-card class="dashboard-card text-center shadow-m p-3 col-3">
+            <h6 class="fw-bold mb-2">Transacciones</h6>
+            <div>
+                <span class="fw-light d-block">Modulo de Transacciones</span>
+                <button matIconButton (click)="redirectTo('transactions')">
+                    <span class="fw-bold d-block"><mat-icon class="text-primary">swap_horizontal_circle</mat-icon></span>
+                </button>
+            </div>
+        </mat-card>
+    </div>
+
+  </div>
+</div>

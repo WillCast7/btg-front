@@ -2,9 +2,8 @@
 
 <mat-card class="example-card" appearance="outlined">
     <mat-card-header>
-      <div mat-card-avatar class="example-header-image"></div>
-      <mat-card-title>Usuarios</mat-card-title>
-      <mat-card-subtitle>Administracion</mat-card-subtitle>
+      <mat-card-title>{{displayedTitle}}</mat-card-title>
+      <mat-card-subtitle>{{displayedSubtitle}}</mat-card-subtitle>
     </mat-card-header>
     <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
 

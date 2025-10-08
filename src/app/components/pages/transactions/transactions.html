@@ -1,1 +1,7 @@
-<p>transactions works!</p>
+<app-basic-table 
+    [columns]="columns"
+    [names]="names"
+    [data]="dataSource"
+    [title]="'Transacciones'"
+    [subtitle]="'Administracion de transacciones'"
+    (action)="onTableAction($event)"></app-basic-table>

@@ -39,7 +39,18 @@ clickOption(row: any) {
   pageableData: PageableInterface = PageableInitializer;
   displayedColumns: string[] = [];
   displayedNames: string[] = [];
+  displayedTitle: string = "";
+  displayedSubtitle: string = "";
   dataSource: any = []; 
+
+  @Input() set title(title: string) {
+    this.displayedTitle = title;
+  }
+
+
+  @Input() set subtitle(setSubtitle: string) {
+    this.displayedSubtitle = setSubtitle;
+  }
 
   @Input() set columns(columns: string[]) {
     this.displayedColumns = columns;
